@@ -1,0 +1,52 @@
+class Solution {
+  public:
+    bool isTree(int V, vector<vector<int>> &edges) {
+
+
+if (edges.size() != V - 1) {
+    return false;
+}
+
+vector<vector<int>> adj(V);
+
+for (auto &e : edges) {
+    int u = e[0];
+    int v = e[1];
+    
+    if (u == v) return false;
+    
+    
+    adj[u].push_back(v);
+    adj[v].push_back(u);
+    
+}
+
+vector<bool> visited(V, false);
+
+
+function<void(int)> dfs = [&](int node) {
+    visited[node] = true;
+    
+    
+    for (int nei : adj[node]) {
+        if(!visited[nei]) {
+            dfs(nei);
+            
+        }
+    }
+};
+
+
+dfs(0);
+
+for (int i = 0; i < V; i++) {
+    if (!visited[i]) {
+        return false;
+    }
+}
+
+return true;
+
+
+    }
+};
